@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 const GoogleLoginButton = () => {
   const handleGoogleLogin = () => {
     const currentPath = window.location.pathname;
-    window.location.href = `${import.meta.env.VITE_API_URL}/api/auth/google?redirect=${currentPath}`;
+    const apiOrigin = import.meta.env.VITE_API_URL || "";
+    window.location.href = `${apiOrigin}/api/auth/google?redirect=${encodeURIComponent(currentPath)}`;
   };
   return (
     <Button onClick={handleGoogleLogin} variant="outline" className="w-full flex gap-2 items-center">

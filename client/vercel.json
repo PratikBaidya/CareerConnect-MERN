@@ -4,6 +4,9 @@
       "source": "/api/:path*",
       "destination": "https://careerconnect-mern-mbyn.onrender.com/api/:path*"
     },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

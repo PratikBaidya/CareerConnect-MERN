@@ -1,5 +1,5 @@
 import User from "../models/User.js";
-import { signToken, setCookieToken } from "../middleware/auth.js";
+import { clearCookieToken, signToken, setCookieToken } from "../middleware/auth.js";
 import { generateOTP, sendVerificationEmail } from "../utils/email.js";
 
 // POST /api/auth/register
@@ -71,7 +71,7 @@ export const login = async (req, res) => {
 
 // POST /api/auth/logout
 export const logout = (req, res) => {
-  res.clearCookie("token", { httpOnly: true, sameSite: "lax" });
+  clearCookieToken(res);
   res.json({ message: "Logged out successfully" });
 };
 
